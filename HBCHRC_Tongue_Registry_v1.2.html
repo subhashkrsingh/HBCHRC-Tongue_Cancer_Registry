@@ -1,0 +1,3418 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>HBCHRC | Tongue Registry</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f1f5f8;
+      color: #183246;
+      font:
+        15px system-ui,
+        sans-serif;
+    }
+    header {
+      background: #123b50;
+      color: white;
+      padding: 22px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 23px;
+    }
+    header small {
+      color: #c3e5f3;
+    }
+    main {
+      max-width: 1250px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+    .bar,
+    .panel {
+      background: white;
+      border: 1px solid #d8e2e8;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button,
+    .file {
+      border: 1px solid #b9cbd4;
+      border-radius: 7px;
+      background: white;
+      color: #173d50;
+      padding: 10px 14px;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #087e82;
+      color: white;
+      border-color: #087e82;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    button:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 16px;
+    }
+    nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 5px 0;
+      border: 0;
+    }
+    nav button.active {
+      background: #e1f2f1;
+      color: #006b70;
+      font-weight: 700;
+    }
+    .fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+    }
+    label small {
+      display: block;
+      font-weight: 400;
+      color: #637887;
+      margin: 4px 0;
+    }
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #aebfc9;
+      border-radius: 6px;
+      font: inherit;
+      background: white;
+      color: #183246;
+    }
+    textarea {
+      min-height: 80px;
+    }
+    .wide {
+      grid-column: 1/-1;
+    }
+    .muted {
+      color: #607785;
+      font-size: 13px;
+    }
+    .status {
+      padding: 0px;
+      background: #e8f4f3;
+      border-radius: 50px;
+      white-space: pre-wrap;
+    }
+    .warning {
+      background: #fff4df;
+      padding: 12px;
+      border-radius: 7px;
+      color: #744b00;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    h2 {
+      margin-top: 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13px;
+    }
+    td,
+    th {
+      padding: 9px;
+      border-bottom: 1px solid #dce5eb;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    dialog {
+      max-width: 850px;
+      width: 92%;
+      border: 1px solid #b9cbd4;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    dialog::backdrop {
+      background: #102c4080;
+    }
+    progress {
+      width: 100%;
+      accent-color: #087e82;
+    }
+
+    /* Strict Field Validation  */
+
+    input.invalid,
+    select.invalid,
+    textarea.invalid {
+      border: 2px solid #dc2626;
+      background-color: #fff7f7;
+    }
+    input.invalid:focus,
+    select.invalid:focus,
+    textarea.invalid:focus {
+      outline: none;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+    .field-error {
+      display: block;
+      color: #b91c1c;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+
+    .field-error[hidden] {
+      display: none;
+    }
+
+    /* Section containing invalid fields */
+
+    nav button.has-errors {
+      border-left: 3px solid #dc2626;
+      color: #b91c1c;
+      background-color: #fef2f2;
+    }
+
+    nav button.has-errors.active {
+      border-left: 3px solid #dc2626;
+      background-color: #fee2e2;
+    }
+
+    /* Action buttons blocked by validation */
+
+    button.validation-blocked {
+      border: 2px solid #dc2626;
+    }
+
+    /* Validation summary */
+
+    .validation-summary {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 7px;
+      padding: 12px;
+      margin-bottom: 16px;
+      color: #b91c1c;
+      font-size: 13px;
+    }
+
+    .validation-summary[hidden] {
+      display: none;
+    }
+    @media (max-width: 750px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .fields {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: flex;
+        overflow: auto;
+      }
+      nav button {
+        min-width: 150px;
+      }
+      header {
+        padding: 15px;
+      }
+      header h1 {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <h1>HBCHRC · Tongue Cancer Registry</h1>
+      <small>Head & Neck Oncology | Portable clinical research form</small>
+    </div>
+    <small>OFFLINE · v1.0 </small>
+  </header>
+  <main>
+    <!-- <div class="warning">
+      Clinical review required. Use synthetic data until hospital approval.
+      Single-user operation; no server authentication or tamper-proof audit.
+    </div> -->
+    <div class="bar">
+      <button id="connect">Connect / open XLSX</button
+      ><button id="import">Import CSV / JSON / XLSX</button
+      ><input
+        id="file"
+        type="file"
+        accept=".csv,.json,.xlsx"
+        hidden
+        style="display: none"
+      /><button id="new">New record</button
+      ><button id="records">Records (0)</button
+      ><button id="exports">Exports & schema</button>
+    </div>
+    <div id="status" class="status" role="status">
+      No dataset loaded. Start a new record or import an authorized dataset.
+    </div>
+    <div class="layout" style="margin-top: 16px">
+      <aside class="panel">
+        <div class="muted">CLINICAL SECTIONS</div>
+        <nav id="nav"></nav>
+        <progress id="progress" max="97" value="0"></progress
+        ><small id="count" class="muted"></small>
+      </aside>
+      <section class="panel">
+        <h2 id="heading"></h2>
+        <p class="muted">
+          <!-- Blank means missing; no clinical fields are assumed mandatory.
+          Original SPSS codes are retained. -->
+        </p>
+        <div
+          id="validationSummary"
+          class="validation-summary"
+          role="alert"
+          hidden
+        ></div>
+
+        <div id="fields" class="fields"></div>
+        <div class="actions">
+          <button id="prev">Previous</button
+          ><button id="next" class="primary">Next section</button
+          ><button id="draft">Download draft</button
+          ><button id="review" class="primary">Review & submit</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="modal">
+    <h2 id="mt"></h2>
+    <div id="mb" style="max-height: 65vh; overflow: auto"></div>
+    <div id="ma" class="actions"></div>
+  </dialog>
+  <script id="schema" type="application/json">
+    [
+      {
+        "name": "Serial_number",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "Serial_number",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 0
+      },
+      {
+        "name": "NAME",
+        "type": "String",
+        "width": 35,
+        "decimals": 0,
+        "label": "NAME",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 74496,
+        "align": "Left",
+        "columns": 26,
+        "unresolved": false,
+        "section": 0
+      },
+      {
+        "name": "DATE_REG",
+        "type": "Date",
+        "width": 11,
+        "decimals": 0,
+        "label": "DATE_REG",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 1313536,
+        "align": "Right",
+        "columns": 15,
+        "unresolved": false,
+        "section": 0
+      },
+      {
+        "name": "REG_NO",
+        "type": "String",
+        "width": 20,
+        "decimals": 0,
+        "label": "REG_NO",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 70656,
+        "align": "Left",
+        "columns": 11,
+        "unresolved": false,
+        "section": 0
+      },
+      {
+        "name": "TEL.NO.1",
+        "type": "Numeric",
+        "width": 10,
+        "decimals": 0,
+        "label": "TEL.NO.1",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 330240,
+        "align": "Right",
+        "columns": 10,
+        "unresolved": false,
+        "section": 0
+      },
+      {
+        "name": "AGE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "AGE",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 4,
+        "unresolved": false,
+        "section": 0
+      },
+      {
+        "name": "Comorbidities",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "Comorbidities",
+        "options": [
+          { "code": 1.0, "label": "DM" },
+          { "code": 2.0, "label": "HT" },
+          { "code": 3.0, "label": "DM + HT" },
+          { "code": 4.0, "label": "HEART DISEASE" },
+          { "code": 5.0, "label": "RENAL DISEASE" },
+          { "code": 6.0, "label": "PULMONARY" },
+          { "code": 7.0, "label": "HEPATITIS" },
+          { "code": 8.0, "label": "NA" },
+          { "code": 9.0, "label": "OTHERS" },
+          { "code": 10.0, "label": "hypothyroidism" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 17,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "SEX",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "SEX",
+        "options": [
+          { "code": 1.0, "label": "MALE" },
+          { "code": 2.0, "label": "FEMALE" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 6,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "Tobacco_history",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Tobacco_history",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" },
+          { "code": 3.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "Alcohol_history",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Alcohol_history",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" },
+          { "code": 3.0, "label": "na" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "prevRx",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "prevRx",
+        "options": [
+          { "code": 1.0, "label": "YES" },
+          { "code": 2.0, "label": "NO" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 4,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "prevrxdetails",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "prevrxdetails",
+        "options": [
+          { "code": 1.0, "label": "Surgery" },
+          { "code": 2.0, "label": "NACT" },
+          { "code": 3.0, "label": "RT" },
+          { "code": 4.0, "label": "CTRT" },
+          { "code": 5.0, "label": "sx+RT" },
+          { "code": 6.0, "label": "Sx+CTRT" },
+          { "code": 7.0, "label": "NACT+Sx" },
+          { "code": 8.0, "label": "NACT+Sx+RT" },
+          { "code": 9.0, "label": "NACT+CTRT" },
+          { "code": 10.0, "label": "NA" },
+          { "code": 11.0, "label": "NACT f/b RT" },
+          { "code": 12.0, "label": "NACT+SX+CTRT" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 13,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "COMMENTS_PREVIOUS_RX",
+        "type": "String",
+        "width": 345,
+        "decimals": 0,
+        "label": "COMMENTS_PREVIOUS_RX",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 130816,
+        "align": "Left",
+        "columns": 35,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "NACT_drugs_and_cycles",
+        "type": "String",
+        "width": 400,
+        "decimals": 0,
+        "label": "NACT_drugs_and_cycles",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 130816,
+        "align": "Left",
+        "columns": 8,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "DYPD_mutation",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "DYPD_mutation",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" },
+          { "code": 3.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "Grade3_4toxicities",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Grade3_4toxicities",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "RECIST_response",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "RECIST_response",
+        "options": [
+          { "code": 1.0, "label": "SD" },
+          { "code": 2.0, "label": "PR" },
+          { "code": 3.0, "label": "PD" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 1
+      },
+      {
+        "name": "Radiological_size_of_tumour_in_max_dimension",
+        "type": "String",
+        "width": 14,
+        "decimals": 0,
+        "label": "Radiological_size_of_tumour_in_max_dimension",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 69120,
+        "align": "Left",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "radiological_neurovascular_bundle_involvement",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "radiological_neurovascular_bundle_involvement",
+        "options": [
+          { "code": 1.0, "label": "mahajan grade 1" },
+          { "code": 2.0, "label": "mahajan grade 2" },
+          { "code": 3.0, "label": "mahajan grade 3" },
+          { "code": 4.0, "label": "mahajan grade 4" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "clinicoradiological_nodal_involvement",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "clinicoradiological_nodal_involvement",
+        "options": [
+          { "code": 1.0, "label": "right" },
+          { "code": 2.0, "label": "left" },
+          { "code": 3.0, "label": "bilateral" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "right_level_involved",
+        "type": "String",
+        "width": 50,
+        "decimals": 0,
+        "label": "right_level_involved",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 78336,
+        "align": "Left",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "left_level_involved",
+        "type": "String",
+        "width": 50,
+        "decimals": 0,
+        "label": "left_level_involved",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 78336,
+        "align": "Left",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "radiological_ene",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "radiological_ene",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "DOSX",
+        "type": "Date",
+        "width": 11,
+        "decimals": 0,
+        "label": "DOSX",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 1313536,
+        "align": "Right",
+        "columns": 15,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "PRIMARY_SITE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "PRIMARY_SITE",
+        "options": [
+          { "code": 1.0, "label": "ORAL CAVITY" },
+          { "code": 2.0, "label": "LARYNX" },
+          { "code": 3.0, "label": "HYPOPHARYNX" },
+          { "code": 4.0, "label": "THYROID+PARATHYROID" },
+          { "code": 5.0, "label": "PAROTID" },
+          { "code": 6.0, "label": "LIP" },
+          { "code": 7.0, "label": "MAXILLA" },
+          { "code": 8.0, "label": "PNS+SKULL BASE" },
+          { "code": 10.0, "label": "EYELID" },
+          { "code": 11.0, "label": "TEMPORAL BONE" },
+          { "code": 12.0, "label": "UNKNOWN PRIMARY" },
+          { "code": 13.0, "label": "OTHER SALIVARY GLANDS" },
+          { "code": 14.0, "label": "OROPHARYNX" },
+          { "code": 15.0, "label": "PARAPHARYNGEAL TUMORS" },
+          { "code": 16.0, "label": "NASOPHARYNX" },
+          { "code": 17.0, "label": "OTHERS" },
+          { "code": 18.0, "label": "SCALP" },
+          { "code": 19.0, "label": "ORBIT" },
+          { "code": 20.0, "label": "SALVAGE" },
+          { "code": 21.0, "label": "BCCNOSE" },
+          { "code": 22.0, "label": "BCCEYELID" },
+          { "code": 23.0, "label": "THYROID" },
+          { "code": 24.0, "label": "NODALRECURRENCE" },
+          { "code": 25.0, "label": "SALIVARYGLAND" },
+          { "code": 26.0, "label": "bcc skin" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 12,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "SubsiteOral",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "SubsiteOral",
+        "options": [
+          { "code": 1.0, "label": "BUCCAL MUCOSA" },
+          { "code": 2.0, "label": "FOM" },
+          { "code": 3.0, "label": "RMT" },
+          { "code": 4.0, "label": "LOWER ALVEOLUS" },
+          { "code": 5.0, "label": "HARD PALATE" },
+          { "code": 6.0, "label": "TONGUE" },
+          { "code": 7.0, "label": "UPPER ALVEOLUS" },
+          { "code": 8.0, "label": "UPPERLIP" },
+          { "code": 9.0, "label": "LOWERLIP" },
+          { "code": 10.0, "label": "EYELID" },
+          { "code": 11.0, "label": "NA" },
+          { "code": 12.0, "label": "SALVAGE" },
+          { "code": 13.0, "label": "BCCNOSE" },
+          { "code": 14.0, "label": "PAROTIDECTOMY" },
+          { "code": 15.0, "label": "LARYNGECTOMY" },
+          { "code": 16.0, "label": "ABUNDANT" },
+          { "code": 17.0, "label": "THYROIDECTOMY" },
+          { "code": 18.0, "label": "Neck" },
+          { "code": 19.0, "label": "SCALP" },
+          { "code": 20.0, "label": "others" },
+          { "code": 21.0, "label": "bcc skin" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 10,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "Tstage",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "Tstage",
+        "options": [
+          { "code": 1.0, "label": "T1" },
+          { "code": 2.0, "label": "T2" },
+          { "code": 3.0, "label": "T3" },
+          { "code": 4.0, "label": "T4" },
+          { "code": 5.0, "label": "TX" },
+          { "code": 6.0, "label": "NA" },
+          { "code": 7.0, "label": "T0" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "N_STAGE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "N_STAGE",
+        "options": [
+          { "code": 1.0, "label": "N1" },
+          { "code": 2.0, "label": "N2A" },
+          { "code": 3.0, "label": "N2B" },
+          { "code": 4.0, "label": "N2C" },
+          { "code": 5.0, "label": "N3" },
+          { "code": 6.0, "label": "NX" },
+          { "code": 7.0, "label": "N0" },
+          { "code": 8.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "M_STAGE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "M_STAGE",
+        "options": [
+          { "code": 1.0, "label": "M0" },
+          { "code": 2.0, "label": "M1" },
+          { "code": 3.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "STAGE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "STAGE",
+        "options": [
+          { "code": 1.0, "label": "I" },
+          { "code": 2.0, "label": "II" },
+          { "code": 3.0, "label": "III" },
+          { "code": 4.0, "label": "IVA" },
+          { "code": 5.0, "label": "IVB" },
+          { "code": 6.0, "label": "IVC" },
+          { "code": 7.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "laterality",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "laterality",
+        "options": [
+          { "code": 1.0, "label": "right" },
+          { "code": 2.0, "label": "left" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "disease_crossing_midline",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "disease_crossing_midline",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 2
+      },
+      {
+        "name": "procedureOral",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "procedureOral",
+        "options": [
+          { "code": 1.0, "label": "W/E TONGUE" },
+          { "code": 2.0, "label": "HEMIGLOSSECTOMY" },
+          { "code": 3.0, "label": "EXT HEMIGLOSSECTOMY" },
+          { "code": 4.0, "label": "REMNANT GLOSSECTOMY" },
+          { "code": 5.0, "label": "ANT. 2/3RD GLOSSECTOMY" },
+          { "code": 6.0, "label": "NEAR TOTAL GLOSSECTOMY" },
+          { "code": 7.0, "label": "TOTAL GLOSSECTOMY" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 29,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "bony_resection",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "bony_resection",
+        "options": [
+          { "code": 1.0, "label": "no" },
+          { "code": 2.0, "label": "marginal mandibulectomy" },
+          { "code": 3.0, "label": "segmental" },
+          { "code": 4.0, "label": "bite resection" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "surgical_approach",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "surgical_approach",
+        "options": [
+          { "code": 1.0, "label": "per-oral" },
+          { "code": 2.0, "label": "pull-through" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "RECONSTRUCTION",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "RECONSTRUCTION",
+        "options": [
+          { "code": 1.0, "label": "YES" },
+          { "code": 2.0, "label": "NO" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "PrimaryClosure",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "PrimaryClosure",
+        "options": [
+          { "code": 1.0, "label": "YES" },
+          { "code": 2.0, "label": "NO" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "RECON_LOCAL",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "RECON_LOCAL",
+        "options": [
+          { "code": 1.0, "label": "STSG" },
+          { "code": 2.0, "label": "ESTLANDER" },
+          { "code": 3.0, "label": "CDP" },
+          { "code": 4.0, "label": "NASOLABIAL" },
+          { "code": 5.0, "label": "GILLE'S" },
+          { "code": 6.0, "label": "GATE" },
+          { "code": 7.0, "label": "FAMM" },
+          { "code": 8.0, "label": "MEDIAN FOREHEAD" },
+          { "code": 9.0, "label": "TEMPORALIS" },
+          { "code": 10.0, "label": "TONGUE FLAP" },
+          { "code": 11.0, "label": "PLATYSMA" },
+          { "code": 12.0, "label": "MASTARDE" },
+          { "code": 13.0, "label": "MESH" },
+          { "code": 14.0, "label": "ABBE" },
+          { "code": 15.0, "label": "NA" },
+          { "code": 16.0, "label": "MASSATER" },
+          { "code": 17.0, "label": "Palatal rotation flap" },
+          { "code": 18.0, "label": "BUCCAL FAT PAD" },
+          { "code": 19.0, "label": "SCALP TRANSPOSITION FLAP" },
+          { "code": 20.0, "label": "STERNOCLEIDOMASTOID FLAP" },
+          { "code": 21.0, "label": "LEVATOR SCAPULAE" },
+          { "code": 22.0, "label": "FASCIA LATA" },
+          { "code": 23.0, "label": "SUBMENTAL FLAP" },
+          { "code": 24.0, "label": "MELOLABIAL  FLAP" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 12,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "RECON_PEDICLE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "RECON_PEDICLE",
+        "options": [
+          { "code": 1.0, "label": "PMMC" },
+          { "code": 2.0, "label": "PMMF" },
+          { "code": 3.0, "label": "BIPADDLE" },
+          { "code": 4.0, "label": "DP" },
+          { "code": 5.0, "label": "DOUBLE FLAP" },
+          { "code": 6.0, "label": "SPIRAL PMMC" },
+          { "code": 7.0, "label": "FOREHEAD" },
+          { "code": 8.0, "label": "SUBMENTAL" },
+          { "code": 9.0, "label": "LAT DORSI" },
+          { "code": 10.0, "label": "GASTRIC PULL UP" },
+          { "code": 11.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 17,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "RECON_FREE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "RECON_FREE",
+        "options": [
+          { "code": 1.0, "label": "NA" },
+          { "code": 2.0, "label": "FRAFF" },
+          { "code": 3.0, "label": "ALT" },
+          { "code": 4.0, "label": "FFOCF" },
+          { "code": 5.0, "label": "DOUBLE FREE FLAP" },
+          { "code": 6.0, "label": "FREE JEJUNUM" },
+          { "code": 7.0, "label": "TDAP" },
+          { "code": 8.0, "label": "MSAP" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "NECK_DISSECTION_SIDE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "NECK_DISSECTION_SIDE",
+        "options": [
+          { "code": 1.0, "label": "UNILATERAL ND" },
+          { "code": 2.0, "label": "BILATERAL ND" },
+          { "code": 3.0, "label": "ONLY CONTRALATERAL ND" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "NECK_DISSECTION",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "NECK_DISSECTION",
+        "options": [
+          { "code": 1.0, "label": "SND(I-III)" },
+          { "code": 2.0, "label": "SND(I-IV)" },
+          { "code": 3.0, "label": "MND(IJV/SAN SAVED)" },
+          { "code": 4.0, "label": "MND(ALL SAVED)" },
+          { "code": 5.0, "label": "MND(SCM/SAN SAVED)" },
+          { "code": 6.0, "label": "MND(IJV/SCM SAVED)" },
+          { "code": 7.0, "label": "MND (ONLY SAN SAVED)" },
+          { "code": 10.0, "label": "RND" },
+          { "code": 12.0, "label": "COMPLETION (IV - V)" },
+          { "code": 14.0, "label": "MND (IJV SAVED)" },
+          { "code": 15.0, "label": "MND (SCM SAVED)" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 18,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "CONTRALATERAL_NECK",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "CONTRALATERAL_NECK",
+        "options": [
+          { "code": 1.0, "label": "SND(I-III)" },
+          { "code": 2.0, "label": "SND(I-IV)" },
+          { "code": 3.0, "label": "MND(IJV/SAN SAVED)" },
+          { "code": 4.0, "label": "MND(ALL SAVED)" },
+          { "code": 5.0, "label": "MND(SCM/SAN SAVED)" },
+          { "code": 6.0, "label": "MND(IJV/SCM SAVED)" },
+          { "code": 7.0, "label": "MND (ONLY SAN SAVED)" },
+          { "code": 10.0, "label": "RND" },
+          { "code": 12.0, "label": "COMPLETION (IV - V)" },
+          { "code": 14.0, "label": "MND (IJV SAVED)" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 19,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "PROCEDURE_COMMENTS",
+        "type": "String",
+        "width": 304,
+        "decimals": 0,
+        "label": "PROCEDURE_COMMENTS",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 130816,
+        "align": "Left",
+        "columns": 80,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "CxRECONSTRUCTION",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "CxRECONSTRUCTION",
+        "options": [
+          { "code": 1.0, "label": "loss < 50%" },
+          { "code": 2.0, "label": "loss > 50%" },
+          { "code": 3.0, "label": "ARTERIAL THROMBUS" },
+          { "code": 4.0, "label": "VENOUS THROMBOSIS" },
+          { "code": 5.0, "label": "ARTERIAL+VENOUS THROMBUS" },
+          { "code": 7.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "OCF",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "OCF",
+        "options": [
+          { "code": 1.0, "label": "GRADE 0" },
+          { "code": 2.0, "label": "GRADE 1" },
+          { "code": 3.0, "label": "GRADE 2" },
+          { "code": 4.0, "label": "GRADE 3" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "Redoflap",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Redoflap",
+        "options": [
+          { "code": 1.0, "label": "YES" },
+          { "code": 2.0, "label": "NO" },
+          { "code": 3.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 6,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "CLAVIEN_DINDO",
+        "type": "String",
+        "width": 1,
+        "decimals": 0,
+        "label": "CLAVIEN_DINDO",
+        "options": [
+          { "code": "1", "label": "I" },
+          { "code": "2", "label": "II" },
+          { "code": "3", "label": "IIIa" },
+          { "code": "4", "label": "IIIb" },
+          { "code": "5", "label": "IVa" },
+          { "code": "6", "label": "IVb" },
+          { "code": "7", "label": "V" },
+          { "code": "8", "label": "0" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 65792,
+        "align": "Left",
+        "columns": 4,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "COMPLICATIONS_SR_COMMENTS",
+        "type": "String",
+        "width": 168,
+        "decimals": 0,
+        "label": "COMPLICATIONS_SR_COMMENTS",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 108544,
+        "align": "Left",
+        "columns": 53,
+        "unresolved": false,
+        "section": 3
+      },
+      {
+        "name": "histology_SCC",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "histology_SCC",
+        "options": [
+          { "code": 1.0, "label": "WDSCC" },
+          { "code": 2.0, "label": "MDSCC" },
+          { "code": 3.0, "label": "PDSCC" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 6,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "histology_others",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "histology_others",
+        "options": [
+          { "code": 1.0, "label": "verrucous carcinoma" },
+          { "code": 2.0, "label": "verrucous hyperplasia" },
+          { "code": 3.0, "label": "sarcomatoid variant SCC" },
+          { "code": 5.0, "label": "Basaloid/ spindle cell sarcoma" },
+          { "code": 6.0, "label": "mesenchymal chondrosarcoma" },
+          { "code": 7.0, "label": "Ameloblastoma" },
+          { "code": 9.0, "label": "OTHERS" },
+          { "code": 10.0, "label": "POST NACT" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 10,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Mandard_grade",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Mandard_grade",
+        "options": [
+          { "code": 1.0, "label": "I" },
+          { "code": 2.0, "label": "II" },
+          { "code": 3.0, "label": "III" },
+          { "code": 4.0, "label": "IV" },
+          { "code": 5.0, "label": "V" },
+          { "code": 6.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "HPR_PNI",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "HPR_PNI",
+        "options": [
+          { "code": 1.0, "label": "Y" },
+          { "code": 2.0, "label": "N" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 5,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Size_of_PNI",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Size_of_PNI",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Type_of_PNI",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Type_of_PNI",
+        "options": [
+          { "code": 1.0, "label": "intratumoral" },
+          { "code": 2.0, "label": "extratumoral" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "HPR_LVE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "HPR_LVE",
+        "options": [
+          { "code": 1.0, "label": "Y" },
+          { "code": 2.0, "label": "N" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 11,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "HPR_depth_invasion_mm",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "HPR_depth_invasion_mm",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 6,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "WPOI",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "WPOI",
+        "options": [
+          { "code": 1.0, "label": "1" },
+          { "code": 2.0, "label": "2" },
+          { "code": 3.0, "label": "3" },
+          { "code": 4.0, "label": "4" },
+          { "code": 5.0, "label": "5" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 6,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "bone_involved",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "bone_involved",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "CLOSESTBONEMARGIN",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 1,
+        "label": "CLOSESTBONEMARGIN",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329729,
+        "align": "Right",
+        "columns": 12,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Name_of_closest_margin",
+        "type": "String",
+        "width": 100,
+        "decimals": 0,
+        "label": "Name_of_closest_margin",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 91136,
+        "align": "Left",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "CLOSEST_MAR",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "CLOSEST_MAR",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 7,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "HPR_margin",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "HPR_margin",
+        "options": [
+          { "code": 1.0, "label": "free" },
+          { "code": 2.0, "label": "close" },
+          { "code": 3.0, "label": "involved" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 7,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Revised_Margin",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "Revised_Margin",
+        "options": [
+          { "code": 1.0, "label": "Free" },
+          { "code": 2.0, "label": "Close" },
+          { "code": 3.0, "label": "Involved" },
+          { "code": 4.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 6,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "base",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "base",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "HPR_nodes_INVOLVED",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "HPR_nodes_INVOLVED",
+        "options": [
+          { "code": 1.0, "label": "ipsi positive" },
+          { "code": 2.0, "label": "B/L .positive" },
+          { "code": 3.0, "label": "negative" },
+          { "code": 4.0, "label": "contralateral positive" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 6,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Multiple_Levels",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Multiple_Levels",
+        "options": [
+          { "code": 1.0, "label": "Yes" },
+          { "code": 2.0, "label": "No" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 5,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "TOTAL_No_of_Nodes",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "TOTAL_No_of_Nodes",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 7,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Nodes_positive_on_right_side",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Nodes_positive_on_right_side",
+        "options": [
+          { "code": 1.0, "label": "Ia" },
+          { "code": 2.0, "label": "Ib" },
+          { "code": 3.0, "label": "IIa" },
+          { "code": 4.0, "label": "IIb" },
+          { "code": 5.0, "label": "III" },
+          { "code": 6.0, "label": "IV" },
+          { "code": 7.0, "label": "Va" },
+          { "code": 8.0, "label": "Vb" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Nodes_positive_on_left_side",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Nodes_positive_on_left_side",
+        "options": [
+          { "code": 1.0, "label": "Ib" },
+          { "code": 2.0, "label": "IIa" },
+          { "code": 3.0, "label": "IIb" },
+          { "code": 4.0, "label": "III" },
+          { "code": 5.0, "label": "IV" },
+          { "code": 6.0, "label": "Va" },
+          { "code": 7.0, "label": "Vb" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "If_multiple_levels_mention_levels_and_side",
+        "type": "String",
+        "width": 90,
+        "decimals": 0,
+        "label": "If_multiple_levels_mention_levels_and_side",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 88576,
+        "align": "Left",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "NO_OF_NODES_POSITIVE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "NO_OF_NODES_POSITIVE",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 10,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "NODE_SIZE_max",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "NODE_SIZE_max",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 9,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "HPR_ECS",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "HPR_ECS",
+        "options": [
+          { "code": 1.0, "label": "Y" },
+          { "code": 2.0, "label": "N" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 10,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Size_of_ene",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Size_of_ene",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "pN_stage",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "pN_stage",
+        "options": [
+          { "code": 1.0, "label": "pNX" },
+          { "code": 2.0, "label": "pN0" },
+          { "code": 3.0, "label": "pN1" },
+          { "code": 4.0, "label": "pN2a" },
+          { "code": 5.0, "label": "pN2b" },
+          { "code": 6.0, "label": "pN2c" },
+          { "code": 7.0, "label": "pN3a" },
+          { "code": 8.0, "label": "pN3b" },
+          { "code": 9.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "pT_stage",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "pT_stage",
+        "options": [
+          { "code": 1.0, "label": "T0" },
+          { "code": 2.0, "label": "Tis" },
+          { "code": 3.0, "label": "T1" },
+          { "code": 4.0, "label": "T2" },
+          { "code": 5.0, "label": "T3" },
+          { "code": 6.0, "label": "T4a" },
+          { "code": 7.0, "label": "T4b" },
+          { "code": 8.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 4
+      },
+      {
+        "name": "Adjuvant_RX",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Adjuvant_RX",
+        "options": [
+          { "code": 0.0, "label": "RAI" },
+          { "code": 1.0, "label": "RT" },
+          { "code": 2.0, "label": "CTRT" },
+          { "code": 3.0, "label": "METRONOMIC CHEMO" },
+          { "code": 98.0, "label": "OBSERVATION" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "reason_for_RT",
+        "type": "String",
+        "width": 50,
+        "decimals": 0,
+        "label": "reason_for_RT",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 78336,
+        "align": "Left",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "TOTAL_DOSE",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "TOTAL_DOSE",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "D.O.start_Adj",
+        "type": "Date",
+        "width": 8,
+        "decimals": 0,
+        "label": "D.O.start_Adj",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 2492416,
+        "align": "Right",
+        "columns": 9,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "TYPE_RT",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 0,
+        "label": "TYPE_RT",
+        "options": [
+          { "code": 1.0, "label": "IMRT" },
+          { "code": 2.0, "label": "COBALT" },
+          { "code": 3.0, "label": "IGRT" },
+          { "code": 4.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329728,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "Adj_Rx_completed",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Adj_Rx_completed",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "No" },
+          { "code": 3.0, "label": "ongoing" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "systemic_agent",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "systemic_agent",
+        "options": [
+          { "code": 0.0, "label": "cisplatin" },
+          { "code": 1.0, "label": "FU" },
+          { "code": 2.0, "label": "paclitaxel" },
+          { "code": 3.0, "label": "docetaxel" },
+          { "code": 4.0, "label": "capcitabine" },
+          { "code": 5.0, "label": "gemcitabine" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "dose_of_cisplatin_per_cycle",
+        "type": "Numeric",
+        "width": 40,
+        "decimals": 2,
+        "label": "dose_of_cisplatin_per_cycle",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 337922,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "no_of_cycles_of_chemotherapy",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "no_of_cycles_of_chemotherapy",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "grade_34_toxicities",
+        "type": "Numeric",
+        "width": 7,
+        "decimals": 2,
+        "label": "grade_34_toxicities",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329474,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "dose_reduction_due_to_toxicity",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "dose_reduction_due_to_toxicity",
+        "options": [
+          { "code": 1.0, "label": "yes" },
+          { "code": 2.0, "label": "no" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "D.O.Rx_completion",
+        "type": "Date",
+        "width": 8,
+        "decimals": 0,
+        "label": "D.O.Rx_completion",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 2492416,
+        "align": "Right",
+        "columns": 10,
+        "unresolved": false,
+        "section": 5
+      },
+      {
+        "name": "recurrence",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "recurrence",
+        "options": [
+          { "code": 0.0, "label": "to be seen" },
+          { "code": 1.0, "label": "Y- salvagable" },
+          { "code": 2.0, "label": "Y-Non salvaable" },
+          { "code": 3.0, "label": "No" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 15,
+        "unresolved": false,
+        "section": 6
+      },
+      {
+        "name": "D.O.Rec",
+        "type": "Date",
+        "width": 8,
+        "decimals": 0,
+        "label": "D.O.Rec",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 2492416,
+        "align": "Right",
+        "columns": 12,
+        "unresolved": false,
+        "section": 6
+      },
+      {
+        "name": "Type_of_Rec",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Type_of_Rec",
+        "options": [
+          { "code": 0.0, "label": "xx" },
+          { "code": 1.0, "label": "local" },
+          { "code": 2.0, "label": "regional" },
+          { "code": 3.0, "label": "DM" },
+          { "code": 4.0, "label": "LR+DM" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 6
+      },
+      {
+        "name": "Rx_of_Rec",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "Rx_of_Rec",
+        "options": [
+          { "code": 0.0, "label": "xx" },
+          { "code": 1.0, "label": "Surgery" },
+          { "code": 2.0, "label": "RT" },
+          { "code": 3.0, "label": "CTRT" },
+          { "code": 4.0, "label": "Pall chemo" },
+          { "code": 5.0, "label": "palliative care" },
+          { "code": 6.0, "label": "METRONOMIC CHEMO" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 6
+      },
+      {
+        "name": "status_Last_FU",
+        "type": "Numeric",
+        "width": 8,
+        "decimals": 2,
+        "label": "status_Last_FU",
+        "options": [
+          { "code": 0.0, "label": "to be seen" },
+          { "code": 1.0, "label": "alive without disease" },
+          { "code": 2.0, "label": "alive with disease" },
+          { "code": 3.0, "label": "dead d.t disease" },
+          { "code": 4.0, "label": "dead d.t othercause" },
+          { "code": 5.0, "label": "LTFU" },
+          {
+            "code": 6.0,
+            "label": "ref. out for adjuvant Rx,alive without disease."
+          },
+          { "code": 7.0, "label": "undergoing adjuvant Rx" },
+          { "code": 98.0, "label": "NK" },
+          { "code": 99.0, "label": "NA" }
+        ],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 329730,
+        "align": "Right",
+        "columns": 24,
+        "unresolved": false,
+        "section": 6
+      },
+      {
+        "name": "DEATH_DATE",
+        "type": "Date",
+        "width": 8,
+        "decimals": 0,
+        "label": "DEATH_DATE",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 2492416,
+        "align": "Right",
+        "columns": 3,
+        "unresolved": false,
+        "section": 6
+      },
+      {
+        "name": "COMMENT",
+        "type": "String",
+        "width": 300,
+        "decimals": 0,
+        "label": "COMMENT",
+        "options": [],
+        "missing": "None",
+        "measure": "Nominal",
+        "role": "Input",
+        "format": 130816,
+        "align": "Left",
+        "columns": 76,
+        "unresolved": false,
+        "section": 6
+      },
+      {
+        "name": "followup_date",
+        "type": "Date",
+        "width": 8,
+        "decimals": 0,
+        "label": "followup_date",
+        "options": [],
+        "missing": "None",
+        "measure": "Scale",
+        "role": "Input",
+        "format": 2492416,
+        "align": "Right",
+        "columns": 8,
+        "unresolved": false,
+        "section": 6
+      }
+    ]
+  </script>
+  <script>
+    "use strict";
+    const SECTIONS = [
+      "Patient identification",
+      "Clinical history & Neoadjuvant therapy",
+      "Tumour assessment",
+      "Surgery & reconstruction",
+      "Histopathology",
+      "Adjuvant therapy",
+      "Recurrence & follow-up",
+    ];
+    const schema = JSON.parse(document.getElementById("schema").textContent),
+      sections = SECTIONS,
+      $ = (id) => document.getElementById(id);
+    let rows = [],
+      current = Array(schema.length).fill(""),
+      section = 0,
+      edit = -1,
+      dirty = false,
+      pending = false,
+      history = [];
+    const names = schema.map((x) => x.name);
+    $("progress").max = schema.length;
+    if (schema.length !== 97 || new Set(names).size !== schema.length)
+      throw Error("Embedded schema variable count or names are invalid");
+    if (
+      schema.some((f) => !Number.isInteger(f.section) || !SECTIONS[f.section])
+    )
+      throw Error("Embedded schema contains an unassigned clinical section");
+    function el(tag, text, parent) {
+      let n = document.createElement(tag);
+      if (text !== undefined) n.textContent = text;
+      if (parent) parent.append(n);
+      return n;
+    }
+    function btn(text, fn, parent) {
+      let b = el("button", text, parent);
+      b.onclick = fn;
+      return b;
+    }
+    function status(t) {
+      $("status").textContent = t;
+    }
+    function refresh() {
+      $("records").textContent = `Records (${rows.length})`;
+      let n = current.filter((v) => v !== "").length;
+      $("progress").value = n;
+      $("count").textContent = `${n} of ${schema.length} fields populated`;
+    }
+    function paintField(index) {
+      const f = schema[index];
+      const control = $(`field-${index}`);
+      const errorElement = $(`error-${index}`);
+
+      if (!control || !errorElement) return;
+
+      const message = validateField(f, current[index]);
+
+      control.classList.toggle("invalid", Boolean(message));
+
+      control.setAttribute("aria-invalid", String(Boolean(message)));
+
+      control.setCustomValidity(message);
+
+      errorElement.textContent = message;
+      errorElement.hidden = !message;
+    }
+    function updateValidationUI() {
+      const allErrors = collectErrors(current);
+
+      // Highlight fields in the visible section.
+      schema.forEach((f, i) => {
+        if (f.section === section) {
+          paintField(i);
+        }
+      });
+
+      // Highlight invalid sections in sidebar.
+      sections.forEach((_, i) => {
+        const navButton = $(`section-${i}`);
+
+        if (navButton) {
+          const hasErrors = allErrors.some((e) => e.section === i);
+
+          navButton.classList.toggle("has-errors", hasErrors);
+        }
+      });
+
+      // Update validation summary.
+      const summary = $("validationSummary");
+
+      summary.hidden = allErrors.length === 0;
+
+      summary.textContent = allErrors.length
+        ? `${allErrors.length} invalid field(s). ` +
+          `First error: ${allErrors[0].name} — ` +
+          allErrors[0].message
+        : "";
+
+      // Highlight blocked actions.
+      ["draft", "review"].forEach((id) => {
+        $(id).classList.toggle("validation-blocked", allErrors.length > 0);
+      });
+    }
+    function render() {
+      $("nav").replaceChildren();
+      sections.forEach((s, i) => {
+        let b = btn(`${i + 1}. ${s}`, () => navigateSection(i), $("nav"));
+
+        b.id = `section-${i}`;
+
+        if (i === section) {
+          b.classList.add("active");
+        }
+      });
+      $("heading").textContent = sections[section];
+      $("fields").replaceChildren();
+      schema.forEach((f, i) => {
+        if (f.section !== section) return;
+        let wrap = el("div", undefined, $("fields"));
+        if (f.type === "String" && f.width > 100) wrap.className = "wide";
+        let l = el("label", f.label, wrap);
+        el(
+          "small",
+          `${f.name} · ${f.type}${f.type === "String" ? " · max " + f.width : ""}`,
+          l,
+        );
+        let c;
+        if (f.options.length) {
+          c = el("select", undefined, l);
+          let o = el("option", "— Missing / not entered —", c);
+          o.value = "";
+          f.options.forEach((x) => {
+            let o = el("option", `${x.label} [${x.code}]`, c);
+            o.value = String(x.code);
+          });
+          if (
+            current[i] !== "" &&
+            !f.options.some((x) => String(x.code) === current[i])
+          ) {
+            let o = el("option", `Unmapped existing value: ${current[i]}`, c);
+            o.value = current[i];
+          }
+        } else {
+          c = el(
+            f.type === "String" && f.width > 100 ? "textarea" : "input",
+            undefined,
+            l,
+          );
+          if (f.type === "Numeric") c.inputMode = "decimal";
+          if (f.type === "Date") c.placeholder = "YYYY-MM-DD";
+        }
+        c.id = `field-${i}`;
+        c.name = f.name;
+        c.value = current[i];
+
+        l.htmlFor = c.id;
+
+        // Create inline validation message.
+        const errorElement = el("span", "", wrap);
+
+        errorElement.id = `error-${i}`;
+        errorElement.className = "field-error";
+        errorElement.hidden = true;
+
+        c.setAttribute("aria-describedby", errorElement.id);
+
+        // Update value and validate while typing.
+        c.oninput = () => {
+          current[i] = c.value;
+          dirty = true;
+
+          refresh();
+          updateValidationUI();
+        };
+
+        // Validate when leaving a field.
+        c.onblur = () => {
+          paintField(i);
+          updateValidationUI();
+        };
+
+        // Validate dropdown selections.
+        c.onchange = () => {
+          current[i] = c.value;
+          dirty = true;
+
+          refresh();
+          updateValidationUI();
+        };
+      });
+      $("prev").disabled = section === 0;
+      $("next").disabled = section === sections.length - 1;
+
+      refresh();
+      updateValidationUI();
+    }
+    function validateField(f, v) {
+      // Preserve existing missing-value behaviour.
+      if (v === "") return "";
+
+      if (typeof v !== "string") {
+        return "Invalid internal value representation.";
+      }
+
+      // Numeric validation
+      if (f.type === "Numeric") {
+        const pattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
+
+        if (!pattern.test(v) || !Number.isFinite(Number(v))) {
+          return "Enter a valid numeric value.";
+        }
+
+        // Prevent silent conversion to text in XLSX.
+        if (!numeric(v)) {
+          return "Value exceeds supported Excel numeric precision.";
+        }
+
+        // Detect underflow to zero.
+        const mantissa = v.split(/[eE]/)[0];
+
+        if (Number(v) === 0 && /[1-9]/.test(mantissa)) {
+          return "Numeric value is too small to represent safely.";
+        }
+      }
+
+      // String validation
+      if (f.type === "String") {
+        const byteLength = new TextEncoder().encode(v).length;
+
+        if (byteLength > f.width) {
+          return `Maximum ${f.width} bytes allowed.`;
+        }
+      }
+
+      // Date validation
+      if (f.type === "Date") {
+        if (
+          !/^\d{4}-\d{2}-\d{2}$/.test(v) ||
+          !Number.isFinite(Date.parse(v)) ||
+          new Date(v).toISOString().slice(0, 10) !== v
+        ) {
+          return "Enter a valid YYYY-MM-DD date.";
+        }
+      }
+
+      // Categorical validation
+      if (f.options.length && !f.options.some((o) => String(o.code) === v)) {
+        return "Select a valid category from the available options.";
+      }
+
+      // Prevent unsupported characters in Excel exports.
+      if (/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(v)) {
+        return "Input contains unsupported control characters.";
+      }
+
+      return "";
+    }
+    function collectErrors(record, sectionId = null) {
+      const result = [];
+
+      schema.forEach((f, i) => {
+        if (sectionId !== null && f.section !== sectionId) {
+          return;
+        }
+
+        const message = validateField(f, record[i]);
+
+        if (message) {
+          result.push({
+            index: i,
+            name: f.name,
+            section: f.section,
+            message: message,
+          });
+        }
+      });
+
+      return result;
+    }
+    function errors(r) {
+      return collectErrors(r).map((e) => `${e.name}: ${e.message}`);
+    }
+    function modal(t) {
+      $("mt").textContent = t;
+      $("mb").replaceChildren();
+      $("ma").replaceChildren();
+      if (!$("modal").open) $("modal").showModal();
+      btn("Close", () => $("modal").close(), $("ma"));
+      return $("mb");
+    }
+    function table(parent, headers, data) {
+      let t = el("table", undefined, parent),
+        tr = el("tr", undefined, t);
+      headers.forEach((x) => el("th", x, tr));
+      data.forEach((r) => {
+        let tr = el("tr", undefined, t);
+        r.forEach((x) => el("td", String(x ?? ""), tr));
+      });
+      return t;
+    }
+    function navigateSection(target) {
+      section = target;
+      render();
+    }
+    function reset() {
+      if (dirty && !confirm("Discard unsaved form changes?")) return;
+      current = Array(schema.length).fill("");
+      edit = -1;
+      dirty = false;
+      section = 0;
+      render();
+    }
+    $("new").onclick = reset;
+    $("prev").onclick = () => {
+      section--;
+      render();
+    };
+    $("next").onclick = () => {
+      section++;
+      render();
+    };
+    $("review").onclick = () => {
+      let e = errors(current),
+        m = modal("Review clinical record");
+      if (!current.some(Boolean)) e.push("Enter at least one value.");
+      if (e.length) {
+        e.forEach((x) => el("p", x, m));
+        return;
+      }
+      table(
+        m,
+        ["Variable", "Raw value", "Label"],
+        schema.map((f, i) => [
+          f.name,
+          current[i],
+          f.options.find((o) => String(o.code) === current[i])?.label || "",
+        ]),
+      );
+      btn(
+        "Confirm submission",
+        async () => {
+          if (
+            edit < 0 &&
+            rows.some((r) => JSON.stringify(r) === JSON.stringify(current)) &&
+            !confirm(
+              "Identical record exists. Confirm legitimate additional record?",
+            )
+          )
+            return;
+          if (edit >= 0) {
+            let reason = prompt("Correction reason (required)");
+            if (!reason?.trim()) return;
+            history.push({
+              row: edit,
+              previous: rows[edit],
+              reason,
+              at: new Date().toISOString(),
+            });
+            rows[edit] = current.slice();
+          } else rows.push(current.slice());
+          pending = true;
+          dirty = false;
+          edit = -1;
+          current = Array(schema.length).fill("");
+          $("modal").close();
+          render();
+          status(
+            "Record accepted in memory. Save the workbook before closing.",
+          );
+          downloadWorkbook();
+        },
+        $("ma"),
+      );
+    };
+    $("records").onclick = () => {
+      let m = modal("Clinical records"),
+        q = el("input", undefined, m);
+      q.placeholder = "Search registration number or name";
+      let list = el("div", undefined, m);
+      function show() {
+        list.replaceChildren();
+        let query = q.value.toLowerCase();
+        rows.forEach((r, i) => {
+          if (![r[1], r[3]].some((x) => x.toLowerCase().includes(query)))
+            return;
+          let p = el("p", undefined, list);
+          el(
+            "span",
+            `${i + 1} · ${r[3] || "No registration"} · ${r[1] || "No name"} `,
+            p,
+          );
+          btn(
+            "Open / edit",
+            () => {
+              if (dirty && !confirm("Discard current changes?")) return;
+              current = r.slice();
+              edit = i;
+              dirty = false;
+              section = 0;
+              $("modal").close();
+              render();
+            },
+            p,
+          );
+        });
+      }
+      q.oninput = show;
+      show();
+    };
+    function csvParse(t) {
+      let out = [],
+        r = [],
+        v = "",
+        quoted = false;
+      for (let i = 0; i < t.length; i++) {
+        let c = t[i];
+        if (quoted) {
+          if (c === '"' && t[i + 1] === '"') {
+            v += '"';
+            i++;
+          } else if (c === '"') quoted = false;
+          else v += c;
+        } else if (c === '"' && v === "") quoted = true;
+        else if (c === ",") {
+          r.push(v);
+          v = "";
+        } else if (c === "\n" || c === "\r") {
+          if (c === "\r" && t[i + 1] === "\n") i++;
+          r.push(v);
+          out.push(r);
+          r = [];
+          v = "";
+        } else v += c;
+      }
+      if (quoted) throw Error("Unclosed CSV quote");
+      if (v !== "" || r.length) {
+        r.push(v);
+        out.push(r);
+      }
+      return out;
+    }
+    function csv(a) {
+      return a
+        .map((r) =>
+          r.map((v) => '"' + String(v).replaceAll('"', '""') + '"').join(","),
+        )
+        .join("\r\n");
+    }
+    function csvExcelSafe(a) {
+      return csv(
+        a.map((r, ri) =>
+          r.map((value, ci) => {
+            let v = String(value ?? "");
+            if (ri > 0 && schema[ci]?.type === "Numeric" && numeric(v))
+              return v;
+            return /^[\s\u0000-\u001f]*[=+\-@]/.test(v) ? "'" + v : v;
+          }),
+        ),
+      );
+    }
+    function spssLiteral(v) {
+      return "'" + String(v).replaceAll("'", "''") + "'";
+    }
+    function spssSyntax() {
+      let lines = [
+        "* Generated from the embedded registry schema.",
+        "* Place Tongue_Data.csv beside this syntax file.",
+        "GET DATA",
+        " /TYPE=TXT",
+        " /FILE='Tongue_Data.csv'",
+        " /ENCODING='UTF8'",
+        " /DELCASE=LINE",
+        " /DELIMITERS=','",
+        " /QUALIFIER='\"'",
+        " /ARRANGEMENT=DELIMITED",
+        " /FIRSTCASE=2",
+        " /VARIABLES=",
+      ];
+      schema.forEach((f, i) => {
+        let def =
+          f.type === "String"
+            ? `A${f.width}`
+            : f.type === "Date"
+              ? "A10"
+              : `F${f.width}.${f.decimals}`;
+        lines.push(`  ${f.name} ${def}${i === schema.length - 1 ? "." : ""}`);
+      });
+      let dates = schema.filter((f) => f.type === "Date");
+      dates.forEach((f) => lines.push(`ALTER TYPE ${f.name} (SDATE10).`));
+      let labels = schema.filter((f) => f.label);
+      if (labels.length) {
+        lines.push("VARIABLE LABELS");
+        labels.forEach((f, i) =>
+          lines.push(
+            `  ${f.name} ${spssLiteral(f.label)}${i === labels.length - 1 ? "." : ""}`,
+          ),
+        );
+      }
+      let mapped = schema.filter((f) => f.options.length);
+      if (mapped.length) {
+        lines.push("VALUE LABELS");
+        mapped.forEach((f, i) => {
+          let values = f.options
+            .map(
+              (o) =>
+                `${f.type === "String" ? spssLiteral(o.code) : o.code} ${spssLiteral(o.label)}`,
+            )
+            .join("\n    ");
+          lines.push(
+            `  ${i ? "/" : ""}${f.name} ${values}${i === mapped.length - 1 ? "." : ""}`,
+          );
+        });
+      }
+      let levels = schema.filter((f) =>
+        ["Nominal", "Ordinal", "Scale"].includes(f.measure),
+      );
+      if (levels.length) {
+        lines.push("VARIABLE LEVEL");
+        levels.forEach((f, i) =>
+          lines.push(
+            `  ${i ? "/" : ""}${f.name} (${f.measure.toUpperCase()})${i === levels.length - 1 ? "." : ""}`,
+          ),
+        );
+      }
+      let formats = schema.filter(
+        (f) => f.type === "Date" || f.type === "Numeric",
+      );
+      if (formats.length) {
+        lines.push("FORMATS");
+        formats.forEach((f, i) => {
+          let format =
+            f.type === "Date" ? "SDATE10" : `F${f.width}.${f.decimals}`;
+          lines.push(
+            `  ${i ? "/" : ""}${f.name} (${format})${i === formats.length - 1 ? "." : ""}`,
+          );
+        });
+      }
+      lines.push("EXECUTE.");
+      return lines.join("\r\n");
+    }
+    function download(data, name, type) {
+      let u = URL.createObjectURL(new Blob([data], { type })),
+        a = el("a");
+      a.href = u;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(u), 3000);
+    }
+    const enc = new TextEncoder(),
+      dec = new TextDecoder();
+    function xml(s) {
+      return String(s).replace(
+        /[&<>"']/g,
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&apos;",
+          })[c],
+      );
+    }
+    function col(i) {
+      let s = "";
+      for (i++; i; i = Math.floor((i - 1) / 26))
+        s = String.fromCharCode(65 + ((i - 1) % 26)) + s;
+      return s;
+    }
+    function numeric(v) {
+      return (
+        /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v) &&
+        Number.isFinite(Number(v)) &&
+        v
+          .replace(/^[+-]/, "")
+          .split(/[eE]/)[0]
+          .replace(".", "")
+          .replace(/^0+/, "").length <= 15
+      );
+    }
+    function issues() {
+      let a = [];
+      rows.forEach((r, j) => {
+        errors(r).forEach((e) => a.push([j + 1, e]));
+        r.forEach((v, i) => {
+          if (v && schema[i].type === "Numeric" && !numeric(v))
+            a.push([
+              j + 1,
+              schema[i].name + ": stored as text to avoid numeric loss",
+            ]);
+          if (v && schema[i].type === "Date")
+            a.push([j + 1, schema[i].name + ": date retained as text"]);
+          if (v.length > 32767 || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(v))
+            a.push([
+              j + 1,
+              schema[i].name + ": unsupported Excel text; export blocked",
+            ]);
+        });
+      });
+      return a;
+    }
+    function sheet(a, isData) {
+      return (
+        '<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>' +
+        a
+          .map(
+            (r, j) =>
+              '<row r="' +
+              (j + 1) +
+              '">' +
+              r
+                .map((v, i) => {
+                  v = String(v ?? "");
+                  if (v === "") return "";
+                  if (
+                    v.length > 32767 ||
+                    /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(v)
+                  )
+                    throw Error("Unsupported Excel text; use JSON backup");
+                  let ref = col(i) + (j + 1);
+                  return isData &&
+                    j > 0 &&
+                    schema[i].type === "Numeric" &&
+                    numeric(v)
+                    ? `<c r="${ref}"><v>${xml(v)}</v></c>`
+                    : `<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xml(v)}</t></is></c>`;
+                })
+                .join("") +
+              "</row>",
+          )
+          .join("") +
+        "</sheetData></worksheet>"
+      );
+    }
+    function crc(a) {
+      let c = -1;
+      for (let b of a) {
+        c ^= b;
+        for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0);
+      }
+      return (c ^ -1) >>> 0;
+    }
+    function zip(files) {
+      let chunks = [],
+        central = [],
+        offset = 0,
+        sz = 0;
+      for (let [name, text] of Object.entries(files)) {
+        let n = enc.encode(name),
+          a = enc.encode(text),
+          h = new Uint8Array(30 + n.length),
+          d = new DataView(h.buffer),
+          c = crc(a);
+        d.setUint32(0, 0x04034b50, true);
+        d.setUint16(4, 20, true);
+        d.setUint32(14, c, true);
+        d.setUint32(18, a.length, true);
+        d.setUint32(22, a.length, true);
+        d.setUint16(26, n.length, true);
+        h.set(n, 30);
+        chunks.push(h, a);
+        let z = new Uint8Array(46 + n.length),
+          q = new DataView(z.buffer);
+        q.setUint32(0, 0x02014b50, true);
+        q.setUint16(4, 20, true);
+        q.setUint16(6, 20, true);
+        q.setUint32(16, c, true);
+        q.setUint32(20, a.length, true);
+        q.setUint32(24, a.length, true);
+        q.setUint16(28, n.length, true);
+        q.setUint32(42, offset, true);
+        z.set(n, 46);
+        central.push(z);
+        sz += z.length;
+        offset += h.length + a.length;
+      }
+      let end = new Uint8Array(22),
+        d = new DataView(end.buffer);
+      d.setUint32(0, 0x06054b50, true);
+      d.setUint16(8, central.length, true);
+      d.setUint16(10, central.length, true);
+      d.setUint32(12, sz, true);
+      d.setUint32(16, offset, true);
+      return new Blob([...chunks, ...central, end], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+    }
+    function workbook() {
+      let sets = [
+        ["Data", [names, ...rows]],
+        [
+          "Variable_Dictionary",
+          [
+            [
+              "Name",
+              "Type",
+              "Width",
+              "Decimals",
+              "Label",
+              "Measure",
+              "Role",
+              "SPSS format",
+            ],
+            ...schema.map((f) => [
+              f.name,
+              f.type,
+              f.width,
+              f.decimals,
+              f.label,
+              f.measure,
+              f.role,
+              f.format,
+            ]),
+          ],
+        ],
+        [
+          "Value_Labels",
+          [
+            ["Variable", "Code", "Label"],
+            ...schema.flatMap((f) =>
+              f.options.map((o) => [f.name, o.code, o.label]),
+            ),
+          ],
+        ],
+        [
+          "Missing_Values",
+          [
+            ["Variable", "Definition"],
+            ...schema.map((f) => [f.name, f.missing]),
+          ],
+        ],
+        ["Validation_Report", [["Record", "Issue"], ...issues()]],
+        [
+          "Export_Metadata",
+          [
+            ["Property", "Value"],
+            ["Schema", "1.0"],
+            ["Records", rows.length],
+            ["Generated", new Date().toISOString()],
+            [
+              "Date representation",
+              "ISO text; SPSS conversion requires review",
+            ],
+          ],
+        ],
+      ];
+      let files = {
+        "[Content_Types].xml":
+          '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+          sets
+            .map(
+              (_, i) =>
+                `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`,
+            )
+            .join("") +
+          "</Types>",
+        "_rels/.rels":
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+        "xl/workbook.xml":
+          '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+          sets
+            .map(
+              ([n], i) =>
+                `<sheet name="${n}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`,
+            )
+            .join("") +
+          "</sheets></workbook>",
+        "xl/_rels/workbook.xml.rels":
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          sets
+            .map(
+              (_, i) =>
+                `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`,
+            )
+            .join("") +
+          "</Relationships>",
+      };
+      sets.forEach(
+        ([n, a], i) =>
+          (files[`xl/worksheets/sheet${i + 1}.xml`] = sheet(a, i === 0)),
+      );
+      return zip(files);
+    }
+    function downloadWorkbook() {
+      try {
+        download(
+          workbook(),
+          "Tongue_Data.xlsx",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        );
+        status(
+          "Workbook download requested. Verify it is saved before closing.",
+        );
+      } catch (e) {
+        status(e.message);
+      }
+    }
+    async function unzip(file) {
+      let a = new Uint8Array(await file.arrayBuffer()),
+        d = new DataView(a.buffer),
+        end = a.length - 22;
+      while (
+        end >= Math.max(0, a.length - 65557) &&
+        d.getUint32(end, true) !== 0x06054b50
+      )
+        end--;
+      if (end < 0) throw Error("Invalid XLSX ZIP");
+      let p = d.getUint32(end + 16, true),
+        n = d.getUint16(end + 10, true),
+        out = {};
+      for (let i = 0; i < n; i++) {
+        if (d.getUint32(p, true) !== 0x02014b50)
+          throw Error("Invalid ZIP directory");
+        let method = d.getUint16(p + 10, true),
+          size = d.getUint32(p + 20, true),
+          len = d.getUint16(p + 28, true),
+          extra = d.getUint16(p + 30, true),
+          comment = d.getUint16(p + 32, true),
+          off = d.getUint32(p + 42, true),
+          name = dec.decode(a.slice(p + 46, p + 46 + len));
+        if (d.getUint32(p + 24, true) > 30000000)
+          throw Error("Workbook entry too large");
+        let start =
+            off +
+            30 +
+            d.getUint16(off + 26, true) +
+            d.getUint16(off + 28, true),
+          raw = a.slice(start, start + size);
+        if (name.endsWith(".xml") || name.endsWith(".rels")) {
+          if (method === 8)
+            raw = new Uint8Array(
+              await new Response(
+                new Blob([raw])
+                  .stream()
+                  .pipeThrough(new DecompressionStream("deflate-raw")),
+              ).arrayBuffer(),
+            );
+          else if (method !== 0) throw Error("Unsupported ZIP compression");
+          out[name] = dec.decode(raw);
+        }
+        p += 46 + len + extra + comment;
+      }
+      return out;
+    }
+    function parseXML(t) {
+      if (!t) throw Error("Missing workbook XML");
+      let x = new DOMParser().parseFromString(t, "application/xml");
+      if (x.querySelector("parsererror")) throw Error("Invalid workbook XML");
+      return x;
+    }
+    async function readXlsx(file) {
+      let z = await unzip(file),
+        w = parseXML(z["xl/workbook.xml"]),
+        s = [...w.getElementsByTagName("sheet")],
+        target = s.find((x) => x.getAttribute("name") === "Data") || s[0],
+        id = target.getAttribute("r:id"),
+        rel = [
+          ...parseXML(z["xl/_rels/workbook.xml.rels"]).getElementsByTagName(
+            "Relationship",
+          ),
+        ]
+          .find((x) => x.getAttribute("Id") === id)
+          .getAttribute("Target"),
+        path = rel.startsWith("/") ? rel.slice(1) : "xl/" + rel,
+        shared = z["xl/sharedStrings.xml"]
+          ? [
+              ...parseXML(z["xl/sharedStrings.xml"]).getElementsByTagName("si"),
+            ].map((x) => x.textContent)
+          : [];
+      let result = [];
+      for (let r of parseXML(z[path]).getElementsByTagName("row")) {
+        let a = Array(schema.length).fill("");
+        for (let c of r.getElementsByTagName("c")) {
+          if (c.getElementsByTagName("f").length)
+            throw Error("Formula cells are not supported for clinical import");
+          let idx = 0;
+          for (let ch of c.getAttribute("r").match(/^[A-Z]+/)[0])
+            idx = idx * 26 + ch.charCodeAt(0) - 64;
+          let v = c.getElementsByTagName("v")[0]?.textContent || "",
+            t = c.getAttribute("t");
+          if (t === "s") v = shared[Number(v)];
+          if (t === "inlineStr")
+            v = c.getElementsByTagName("is")[0]?.textContent || "";
+          if (idx > schema.length && v !== "")
+            throw Error("Extra workbook columns");
+          if (idx <= schema.length) a[idx - 1] = v;
+        }
+        result.push(a);
+      }
+      return result;
+    }
+    async function load(file) {
+      if (file.size > 30000000) throw Error("File too large");
+      let a,
+        restoredHistory = [];
+      if (file.name.toLowerCase().endsWith(".xlsx")) a = await readXlsx(file);
+      else if (file.name.toLowerCase().endsWith(".json")) {
+        let j = JSON.parse(await file.text());
+        if (j.schemaVersion !== "1.0") throw Error("Schema version mismatch");
+        if (j.draft) {
+          if (
+            JSON.stringify(j.names) !== JSON.stringify(names) ||
+            j.draft.length !== schema.length ||
+            j.draft.some((v) => typeof v !== "string")
+          )
+            throw Error("Invalid draft");
+          if (!confirm("Replace current form with draft?")) return false;
+          current = j.draft.slice();
+          edit = -1;
+          dirty = true;
+          render();
+          status("Draft restored");
+          return false;
+        }
+        if (!Array.isArray(j.names) || !Array.isArray(j.rows))
+          throw Error("Invalid JSON backup structure");
+        a = [j.names, ...j.rows];
+        if (j.history !== undefined) {
+          if (!Array.isArray(j.history))
+            throw Error("Invalid correction history");
+          restoredHistory = j.history;
+          if (
+            restoredHistory.some(
+              (h) =>
+                !Number.isInteger(h.row) ||
+                h.row < 0 ||
+                h.row >= j.rows.length ||
+                !Array.isArray(h.previous) ||
+                h.previous.length !== schema.length ||
+                h.previous.some((v) => typeof v !== "string") ||
+                typeof h.reason !== "string" ||
+                typeof h.at !== "string",
+            )
+          )
+            throw Error("Invalid correction history entry");
+        }
+      } else a = csvParse((await file.text()).replace(/^\uFEFF/, ""));
+      if (JSON.stringify(a[0]) !== JSON.stringify(names))
+        throw Error(
+          `Headers do not exactly match the ${schema.length} original variables`,
+        );
+      if (
+        a
+          .slice(1)
+          .some(
+            (r) =>
+              r.length !== schema.length ||
+              r.some((v) => typeof v !== "string"),
+          )
+      )
+        throw Error(
+          "Irregular record width or invalid value type; import refused",
+        );
+      let candidate = a.slice(1);
+      let n = candidate.reduce((k, r) => k + errors(r).length, 0);
+      if (
+        !confirm(
+          `Import ${candidate.length} records; ${n} validation warnings. Replace current working dataset?`,
+        )
+      )
+        return false;
+      rows = candidate;
+      history = restoredHistory;
+      current = Array(schema.length).fill("");
+      edit = -1;
+      dirty = false;
+      pending = false;
+      render();
+      status(
+        `Loaded ${rows.length} records; ${n} validation warnings. Original values retained. Date serials or non-ISO dates require review.`,
+      );
+      return true;
+    }
+    $("import").onclick = () => $("file").click();
+    $("file").onchange = async () => {
+      try {
+        await load($("file").files[0]);
+      } catch (e) {
+        status("Import refused: " + e.message);
+      }
+      $("file").value = "";
+    };
+    $("connect").onclick = async () => {
+      if (!window.showOpenFilePicker) {
+        status("Direct file access unavailable. Use Import and download mode.");
+        return;
+      }
+      try {
+        let [h] = await showOpenFilePicker({
+          types: [
+            {
+              description: "Excel workbook",
+              accept: {
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
+                  [".xlsx"],
+              },
+            },
+          ],
+        });
+        let f = await h.getFile();
+        if (await load(f))
+          status(
+            "Imported " +
+              f.name +
+              ". The source workbook is unchanged; exports create a separate workbook.",
+          );
+      } catch (e) {
+        status(e.message);
+      }
+    };
+    function backup() {
+      download(
+        JSON.stringify({ schemaVersion: "1.0", names, rows, history }, null, 2),
+        "Tongue_Backup.json",
+        "application/json",
+      );
+    }
+    $("draft").onclick = () =>
+      download(
+        JSON.stringify(
+          { schemaVersion: "1.0", names, draft: current },
+          null,
+          2,
+        ),
+        "Tongue_Draft.json",
+        "application/json",
+      );
+    $("exports").onclick = () => {
+      let m = modal("Research exports & schema");
+      el(
+        "p",
+        "Raw CSV is intended for statistical import, not direct opening in Excel (formula-like strings remain raw). JSON backups are unencrypted; store only in approved protected locations.",
+        m,
+      );
+      btn("Export separate XLSX", downloadWorkbook, m);
+      btn(
+        "Raw CSV",
+        () => download(csv([names, ...rows]), "Tongue_Data.csv", "text/csv"),
+        m,
+      );
+      btn(
+        "Excel-safe CSV (transformed)",
+        () =>
+          download(
+            csvExcelSafe([names, ...rows]),
+            "Tongue_Data_Excel_Safe.csv",
+            "text/csv",
+          ),
+        m,
+      );
+      btn(
+        "SPSS Syntax (.sps)",
+        () => download(spssSyntax(), "Tongue_Data_Import.sps", "text/plain"),
+        m,
+      );
+      btn("JSON backup", backup, m);
+      btn(
+        "Clinical schema JSON",
+        () =>
+          download(
+            JSON.stringify(schema, null, 2),
+            "Clinical_Schema.json",
+            "application/json",
+          ),
+        m,
+      );
+      btn(
+        "Mark downloaded copy verified",
+        () => {
+          if (
+            confirm(
+              "Have you verified the workbook was saved to the approved location?",
+            )
+          ) {
+            pending = false;
+            status("User confirmed saved copy.");
+          }
+        },
+        m,
+      );
+      el("h3", "Validation warnings", m);
+      table(m, ["Record", "Issue"], issues());
+      el("h3", "Variable dictionary", m);
+      table(
+        m,
+        ["Name", "Type", "Width", "Codes"],
+        schema.map((f) => [f.name, f.type, f.width, f.options.length]),
+      );
+    };
+    window.addEventListener("beforeunload", (e) => {
+      if (dirty || pending) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+    render();
+  </script>
+</html>
