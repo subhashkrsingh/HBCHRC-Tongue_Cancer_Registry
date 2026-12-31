@@ -213,21 +213,15 @@
       background-color: #fee2e2;
     }
 
-    /* Action buttons blocked by validation */
-
-    button.validation-blocked {
-      border: 2px solid #dc2626;
-    }
-
     /* Validation summary */
 
     .validation-summary {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      background: #f1f5f8;
+      border: 1px solid #d8e2e8;
       border-radius: 7px;
       padding: 12px;
       margin-bottom: 16px;
-      color: #b91c1c;
+      color: #183246;
       font-size: 13px;
     }
 
@@ -2362,7 +2356,7 @@
     }
     function refresh() {
       $("records").textContent = `Records (${rows.length})`;
-      let n = current.filter((v) => v !== "").length;
+      let n = current.filter(hasValue).length;
       $("progress").value = n;
       $("count").textContent = `${n} of ${schema.length} fields populated`;
     }
@@ -2416,10 +2410,7 @@
           allErrors[0].message
         : "";
 
-      // Highlight blocked actions.
-      ["draft", "review"].forEach((id) => {
-        $(id).classList.toggle("validation-blocked", allErrors.length > 0);
-      });
+      
     }
     function render() {
       $("nav").replaceChildren();
@@ -2640,13 +2631,9 @@
       render();
     };
     $("review").onclick = () => {
-      let e = errors(current),
-        m = modal("Review clinical record");
-      if (!current.some(Boolean)) e.push("Enter at least one value.");
-      if (e.length) {
-        e.forEach((x) => el("p", x, m));
-        return;
-      }
+      if (!checkRecord()) return;
+
+      const m = modal("Review clinical record");
       table(
         m,
         ["Variable", "Raw value", "Label"],
@@ -2659,6 +2646,8 @@
       btn(
         "Confirm submission",
         async () => {
+          if (!checkRecord()) return;
+
           if (
             edit < 0 &&
             rows.some((r) => JSON.stringify(r) === JSON.stringify(current)) &&
@@ -3335,16 +3324,79 @@
         "application/json",
       );
     }
-    $("draft").onclick = () =>
+    function focusInvalidField(error) {
+      if (section !== error.section) {
+        navigateSection(error.section);
+      }
+
+      const control = $("field-" + error.index);
+
+      if (!control) return;
+
+      control.focus({ preventScroll: true });
+
+      control.scrollIntoView({
+        block: "center",
+      });
+    }
+
+    function hasValue(value) {
+      return typeof value === "string" && value.trim() !== "";
+    }
+
+    function checkRecord() {
+      const first = collectErrors(current)[0];
+
+      // Allow valid records with at least one filled field.
+      if (!first && current.some(hasValue)) {
+        return true;
+      }
+
+      // Close the review window if open.
+      if ($("modal").open) {
+        $("modal").close();
+      }
+
+      // Handle invalid entries.
+      if (first) {
+        updateValidationUI();
+        focusInvalidField(first);
+      } else {
+        // Handle completely empty records.
+        const summary = $("validationSummary");
+
+        summary.textContent =
+          "Enter at least one value before saving or submitting.";
+
+        summary.hidden = false;
+
+        summary.scrollIntoView({
+          block: "center",
+        });
+      }
+
+      return false;
+    }
+
+    $("draft").onclick = () => {
+      if (!checkRecord()) return;
+
       download(
         JSON.stringify(
-          { schemaVersion: "1.0", names, draft: current },
+          {
+            schemaVersion: "1.0",
+            names,
+            draft: current,
+          },
           null,
           2,
         ),
         "Tongue_Draft.json",
         "application/json",
       );
+
+      status("Draft download requested.");
+    };
     $("exports").onclick = () => {
       let m = modal("Research exports & schema");
       el(
